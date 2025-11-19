@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <!-- ===============================
+        CONFIGURAÇÕES GERAIS DA PÁGINA
+       =============================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mais Vida - Sports</title>
+
+  <!-- Importa o CSS do Bootstrap (biblioteca de estilo responsivo) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Arquivo CSS externo (opcional, para estilos adicionais personalizados) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ===============================
+        ESTILOS PERSONALIZADOS
+       =============================== -->
+  <style>
+    /* 
+      Variáveis de cor (facilitam ajustes visuais depois)
+      São usadas em várias partes da página
+    */
+    :root {
+      --verde: #28a745;
+      --cinza-escuro: #343a40;
+      --cinza-claro: #f8f9fa;
+      --cinza-medio: #dee2e6;
+    }
+
+    /* ===============================
+        ESTILIZAÇÃO GERAL DO SITE
+       =============================== */
+    body {
+      background-color: var(--cinza-claro);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Cabeçalho fixo e estilizado com fundo escuro */
+    header.navbar {
+      background-color: var(--cinza-escuro);
+    }
+
+    /* Cores dos links e logo no menu */
+    .navbar-brand,
+    .navbar-nav .nav-link {
+      color: #fff !important;
+    }
+
+    /* Destaque nos links do menu ao passar o mouse ou quando ativos */
+    .navbar-nav .nav-link.active,
+    .navbar-nav .nav-link:hover {
+      color: var(--verde) !important;
+      font-weight: bold;
+    }
+
+    /* Espaçamento no conteúdo principal */
+    main.container {
+      margin-top: 30px;
+      margin-bottom: 50px;
+    }
+
+    /* Títulos padrão */
+    h2 {
+      color: var(--cinza-escuro);
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    /* ===============================
+        ESTILIZAÇÃO DO CHAT
+       =============================== */
+
+    /* Container geral (divisão lateral: grupos e chat) */
+    .main-container {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    /* Caixa lateral com a lista de grupos */
+    .grupos-lista {
+      width: 30%;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Cada grupo na lista */
+    .grupo-item {
+      padding: 10px;
+      border-bottom: 1px solid var(--cinza-medio);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    /* Efeito visual ao passar o mouse sobre o grupo */
+    .grupo-item:hover {
+      background-color: var(--cinza-medio);
+    }
+
+    /* Área principal do chat (mensagens e input) */
+    .chat-area {
+      flex-grow: 1;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Classe usada para esconder o chat antes de selecionar um grupo */
+    .chat-area.inativo {
+      display: none;
+    }
+
+    /* Caixa onde as mensagens aparecem */
+    .chat-box {
+      flex-grow: 1;
+      border: 1px solid var(--cinza-medio);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      overflow-y: auto;
+      max-height: 400px;
+    }
+
+    /* Mensagem enviada (do usuário) */
+    .mensagem {
+      background-color: #dcf8c6;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin: 5px 0;
+      align-self: flex-end;
+    }
+
+    /* Mensagem recebida (do outro lado) */
+    .mensagem.recebida {
+      background-color: #f1f0f0;
+      align-self: flex-start;
+    }
+
+    /* Horário pequeno ao lado da mensagem */
+    .hora {
+      font-size: 0.75em;
+      color: #666;
+      margin-left: 10px;
+    }
+
+    /* Área de envio de mensagem (input + botão) */
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-area input {
+      flex: 1;
+      border-radius: 20px;
+      border: 1px solid var(--cinza-medio);
+      padding: 8px 15px;
+    }
+
+    .input-area button {
+      background-color: var(--verde);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 20px;
+      transition: background-color 0.3s;
+    }
+
+    .input-area button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+        CABEÇALHO / MENU DE NAVEGAÇÃO PRINCIPAL DO SITE
+       ===================================================== -->
+  <header class="bg-dark text-white">
+    <nav class="navbar navbar-expand-lg navbar-dark container">
+      <!-- Logo e nome do site -->
+      <a class="navbar-brand" href="#">
+        <img src="sports.jpg" width="40" height="32" class="d-inline-block align-top" alt="">
+        Mais Vida!
+      </a>
+
+      <!-- Botão do menu responsivo (aparece no celular) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+        aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Links e menus dropdown -->
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- Link simples -->
+          <li class="nav-item"><a class="nav-link" href="inicial.php">Home</a></li>
+
+          <!-- Dropdown SOBRE -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-secondary" href="#" id="sobreDropdown" data-bs-toggle="dropdown">
+              Sobre
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="sobre.html#nossa-empresa">Nossa Empresa / Equipe</a></li>
+              <li><a class="dropdown-item" href="sobre.html#contate-nos">Contate-nos</a></li>
+              <li><a class="dropdown-item" href="sobre.html#depoimentos">Depoimentos</a></li>
+            </ul>
+          </li>
+
+          <!-- Dropdown ATIVIDADES -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-secondary" href="#" id="atividadesDropdown" data-bs-toggle="dropdown">
+              Atividades
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="atividades.html#corrida">Corrida</a></li>
+              <li><a class="dropdown-item" href="atividades.html#ciclismo">Ciclismo</a></li>
+              <li><a class="dropdown-item" href="atividades.html#volei">Vôlei</a></li>
+              <li><a class="dropdown-item" href="atividades.html#caminhada">Caminhada/Trilha</a></li>
+            </ul>
+          </li>
+
+          <!-- Outros links simples -->
+          <li class="nav-item"><a class="nav-link" href="assistencias.html">Assistências</a></li>
+          <li class="nav-item"><a class="nav-link" href="planos.html">Planos</a></li>
+
+
+        <!-- Barra de busca e botões de ação -->
+        <form class="d-flex me-3" role="search">
+          <input class="form-control form-control-dark text-bg-dark" type="search" placeholder="Buscar...">
+        </form>
+
+        <!-- Botões de login e cadastro -->
+        <button class="btn btn-outline-light me-2">Login</button>
+        <button class="btn btn-warning">Cadastrar-se</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================
+        CONTEÚDO PRINCIPAL (CHAT DE GRUPOS)
+       ===================================================== -->
+  <main class="container mt-4">
+    <div class="main-container">
+      <!-- ======= Lista lateral de grupos ======= -->
+      <div class="grupos-lista">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5>Grupos</h5>
+          <!-- Botão para abrir modal e criar novo grupo -->
+          <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#novoGrupoModal">+</button>
+        </div>
+        <!-- Lista gerada dinamicamente pelo JavaScript -->
+        <div id="listaGrupos"></div>
+      </div>
+
+      <!-- ======= Área principal do chat ======= -->
+      <div class="chat-area inativo" id="chatArea">
+        <div class="chat-header">
+          <h5 id="nomeGrupoSelecionado">Chat</h5>
+        </div>
+        <div class="chat-box" id="chatBox"></div>
+
+        <!-- Campo para digitar e botão de envio -->
+        <div class="input-area">
+          <input type="text" id="mensagemInput" placeholder="Digite sua mensagem..." />
+          <button onclick="enviarMensagem()">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================
+        MODAL PARA CRIAR UM NOVO GRUPO DE CHAT
+       ===================================================== -->
+  <div class="modal fade" id="novoGrupoModal" tabindex="-1" aria-labelledby="novoGrupoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <!-- O formulário é tratado com JavaScript (função criarGrupo) -->
+      <form class="modal-content" onsubmit="criarGrupo(event)">
+        <div class="modal-header">
+          <h5 class="modal-title">Criar Novo Grupo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="nomeGrupo" class="form-label">Nome do Grupo</label>
+            <input type="text" class="form-control" id="nomeGrupo" required />
+          </div>
+          <div class="mb-3">
+            <label for="emailsGrupo" class="form-label">Participantes (e-mails separados por vírgula)</label>
+            <input type="text" class="form-control" id="emailsGrupo" placeholder="ex: joao@email.com, maria@email.com"
+              required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Criar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================
+        SCRIPTS (Bootstrap + Chat)
+       ===================================================== -->
+
+  <!-- JavaScript do Bootstrap (necessário para menus e modal funcionarem) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script personalizado do chat -->
+  <script>
+    /* 
+      =============================
+      VARIÁVEIS E ESTRUTURAS
+      =============================
+    */
+    let grupos = [];          // Armazena todos os grupos criados
+    let grupoSelecionado = null; // Armazena qual grupo está sendo visualizado
+
+    /* 
+      =============================
+      FUNÇÃO: criarGrupo()
+      =============================
+      Cria um novo grupo com nome e lista de e-mails
+    */
+    function criarGrupo(e) {
+      e.preventDefault(); // Impede o reload do formulário
+
+      const nome = document.getElementById("nomeGrupo").value.trim();
+      const emails = document.getElementById("emailsGrupo").value
+        .split(",").map(e => e.trim()).filter(e => e !== "");
+
+      // Validação simples
+      if (!nome || emails.length === 0) {
+        alert("Preencha todos os campos.");
+        return;
+      }
+
+      // Cria objeto do grupo
+      const novoGrupo = { nome, emails, mensagens: [] };
+      grupos.push(novoGrupo); // Adiciona ao array
+
+      atualizarListaGrupos(); // Atualiza visualmente
+
+      // Fecha o modal após criar
+      const modal = bootstrap.Modal.getInstance(document.getElementById("novoGrupoModal"));
+      modal.hide();
+      e.target.reset();
+    }
+
+    /* 
+      =============================
+      FUNÇÃO: atualizarListaGrupos()
+      =============================
+      Mostra a lista de grupos na barra lateral
+    */
+    function atualizarListaGrupos() {
+      const lista = document.getElementById("listaGrupos");
+      lista.innerHTML = ""; // Limpa lista antes de redesenhar
+
+      grupos.forEach((grupo, index) => {
+        const div = document.createElement("div");
+        div.className = "grupo-item";
+        div.innerText = grupo.nome;
+        div.onclick = () => selecionarGrupo(index);
+        lista.appendChild(div);
+      });
+    }
+
+    /* 
+      =============================
+      FUNÇÃO: selecionarGrupo()
+      =============================
+      Abre o chat do grupo clicado
+    */
+    function selecionarGrupo(index) {
+      grupoSelecionado = grupos[index];
+      document.getElementById("nomeGrupoSelecionado").innerText = grupoSelecionado.nome;
+      document.getElementById("chatArea").classList.remove("inativo");
+      atualizarChat();
+    }
+
+    /* 
+      =============================
+      FUNÇÃO: atualizarChat()
+      =============================
+      Atualiza a área de mensagens conforme o grupo atual
+    */
+    function atualizarChat() {
+      const chatBox = document.getElementById("chatBox");
+      chatBox.innerHTML = ""; // Limpa mensagens antigas
+
+      // Percorre todas as mensagens do grupo atual e exibe
+      grupoSelecionado.mensagens.forEach(msg => {
+        const div = document.createElement("div");
+        div.className = "mensagem" + (msg.recebida ? " recebida" : "");
+        div.innerHTML = `${msg.texto} <span class="hora">${msg.hora}</span>`;
+        chatBox.appendChild(div);
+      });
+
+      // Faz scroll automático para o final
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    /* 
+      =============================
+      FUNÇÃO: enviarMensagem()
+      =============================
+      Envia uma nova mensagem para o grupo selecionado
+    */
+    function enviarMensagem() {
+      const input = document.getElementById("mensagemInput");
+      const texto = input.value.trim();
+      if (!texto || !grupoSelecionado) return; // Verifica se tem texto e grupo
+
+      // Pega hora atual formatada (ex: 14:25)
+      const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      // Adiciona a mensagem ao grupo
+      grupoSelecionado.mensagens.push({ texto, hora });
+      input.value = "";
+      atualizarChat();
+
+      // Simula uma resposta automática (exemplo)
+      setTimeout(() => {
+        grupoSelecionado.mensagens.push({ texto: "Recebido!", hora, recebida: true });
+        atualizarChat();
+      }, 1000);
+    }
+
+    /* 
+      =============================
+      EVENTO: Enter envia mensagem
+      =============================
+    */
+    document.getElementById("mensagemInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") enviarMensagem();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap JS + Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+    :root {
+      --verde: #28a745;
+      --cinza-escuro: #343a40;
+      --cinza-claro: #f8f9fa;
+      --cinza-medio: #dee2e6;
+    }
+    body {
+      background-color: var(--cinza-claro);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    header.navbar {
+      background-color: var(--cinza-escuro);
+    }
+    .navbar-brand, .navbar-nav .nav-link {
+      color: #fff !important;
+    }
+    .navbar-nav .nav-link.active, 
+    .navbar-nav .nav-link:hover {
+      color: var(--verde) !important;
+      font-weight: bold;
+    }
+    main.container {
+      margin-top: 30px;
+      margin-bottom: 50px;
+    }
+    h2 {
+      color: var(--cinza-escuro);
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+    .card-evento {
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+      background-color: white;
+    }
+    .card-evento:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .card-evento .card-header {
+      background-color: var(--verde);
+      color: white;
+      font-weight: 600;
+      border-radius: 10px 10px 0 0;
+      text-align: center;
+    }
+    .filtros {
+      margin-bottom: 25px;
+    }
+    .filtros label {
+      font-weight: 600;
+      color: var(--cinza-escuro);
+    }
+    .btn-filtrar {
+      background-color: var(--verde);
+      color: white;
+      border-radius: 25px;
+      border: none;
+      padding: 6px 20px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .btn-filtrar:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mais Vida - Sports</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header com Menu -->
+<header class="bg-dark text-white">
+    <nav class="navbar navbar-expand-lg navbar-dark container">
+      <a class="navbar-brand" href="#">
+        <img src="sports.jpg" width="40" height="32" class="d-inline-block align-top" alt="">
+        Mais Vida!
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
+        aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  
+          <li class="nav-item">
+            <a class="nav-link" href="inicial.php">Home</a>
+          </li>
+  
+          <!-- Dropdown Sobre -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-secondary" href="#" id="sobreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Sobre
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="sobreDropdown">
+              <li><a class="dropdown-item" href="sobre.html#nossa-empresa">Nossa Empresa / Equipe</a></li>
+              <li><a class="dropdown-item" href="sobre.html#contate-nos">Contate-nos</a></li>
+              <li><a class="dropdown-item" href="sobre.html#depoimentos">Depoimentos</a></li>
+            </ul>
+          </li>
+          
+          
+          <!-- Dropdown Atividades -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-secondary" href="#" id="atividadesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Atividades
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="atividadesDropdown">
+              <li><a class="dropdown-item" href="atividades.html#corrida">Corrida</a></li>
+              <li><a class="dropdown-item" href="atividades.html#ciclismo">Ciclismo</a></li>
+              <li><a class="dropdown-item" href="atividades.html#volei">Vôlei</a></li>
+              <li><a class="dropdown-item" href="atividades.html#caminhada">Caminhada/Trilha</a></li>
+            </ul>
+          </li>
+          
+  
+          <!-- Outros links -->
+          <li class="nav-item"><a class="nav-link" href="assistencias.html">Assistências</a></li>
+          <li class="nav-item"><a class="nav-link" href="planos.html">Planos</a></li>
+        
+
+
+        <!-- Busca e Ações -->
+        <form class="d-flex me-3" role="search">
+          <input class="form-control form-control-dark text-bg-dark" type="search" placeholder="Buscar...">
+        </form>
+  
+        <button class="btn btn-outline-light me-2">Login</button>
+        <button class="btn btn-warning">Cadastrar-se</button>
+      </div>
+    </nav>
+  </header>
+<!-- Bootstrap JS (essencial para dropdown funcionar) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+
+
+<!--Corpo da pagina-->
+  <main class="container">
+    <h2>Eventos e Competições</h2>
+
+    <!-- Filtros -->
+    <form id="filtroEventos" class="filtros row g-3 align-items-center">
+      <div class="col-md-4">
+        <label for="tipoEvento" class="form-label">Tipo de Evento</label>
+        <select id="tipoEvento" class="form-select">
+          <option value="todos" selected>Todos</option>
+          <option value="corrida">Corrida</option>
+          <option value="ciclismo">Ciclismo</option>
+          <option value="volei">Vôlei</option>
+          <option value="caminhada">Caminhada/Trilha</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label for="periodo" class="form-label">Período</label>
+        <select id="periodo" class="form-select">
+          <option value="todos" selected>Todos</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="30">Últimos 30 dias</option>
+          <option value="90">Últimos 3 meses</option>
+          <option value="180">Últimos 6 meses</option>
+          <option value="365">Último ano</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 d-flex align-items-end">
+        <button type="button" class="btn-filtrar w-100" onclick="filtrarEventos()">
+          Filtrar
+        </button>
+      </div>
+    </form>
+
+    <!-- Lista de Eventos -->
+    <div id="listaEventos" class="row gy-4 mt-3">
+      <!-- Eventos inseridos aqui pelo JavaScript -->
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Dados de exemplo dos eventos
+    const eventos = [
+      {
+        id: 1,
+        nome: "Corrida São Paulo 10K",
+        tipo: "corrida",
+        data: "2025-11-10",
+        local: "Parque Ibirapuera, SP",
+        descricao: "Corrida de 10km pelo parque mais famoso de São Paulo.",
+      },
+      {
+        id: 2,
+        nome: "Maratona de Ciclismo Rio",
+        tipo: "ciclismo",
+        data: "2025-12-05",
+        local: "Rio de Janeiro, RJ",
+        descricao: "Maratona de ciclismo com percurso desafiador pelas praias do Rio.",
+      },
+      {
+        id: 3,
+        nome: "Torneio de Vôlei Praia",
+        tipo: "volei",
+        data: "2025-10-25",
+        local: "Praia de Copacabana, RJ",
+        descricao: "Competição de vôlei de praia para amadores e profissionais.",
+      },
+      {
+        id: 4,
+        nome: "Trilha da Serra Verde",
+        tipo: "caminhada",
+        data: "2025-11-20",
+        local: "Serra da Mantiqueira, MG",
+        descricao: "Trilha de 15 km com vistas incríveis da Serra da Mantiqueira.",
+      },
+      {
+        id: 5,
+        nome: "Corrida Noturna de 5K",
+        tipo: "corrida",
+        data: "2025-10-30",
+        local: "Centro de Curitiba, PR",
+        descricao: "Corrida noturna com percurso iluminado e animado.",
+      },
+      {
+        id: 6,
+        nome: "Festival Multiesportivo",
+        tipo: "outros",
+        data: "2025-12-15",
+        local: "São Paulo, SP",
+        descricao: "Evento com várias modalidades esportivas para toda família.",
+      }
+    ];
+
+    // Função para formatar data para dd/mm/yyyy
+    function formatarData(dataStr) {
+      const data = new Date(dataStr);
+      const dia = String(data.getDate()).padStart(2, '0');
+      const mes = String(data.getMonth() + 1).padStart(2, '0');
+      const ano = data.getFullYear();
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    // Função para mostrar eventos na tela
+    function mostrarEventos(eventosFiltrados) {
+      const lista = document.getElementById("listaEventos");
+      lista.innerHTML = "";
+
+      if (eventosFiltrados.length === 0) {
+        lista.innerHTML = `<p class="text-muted">Nenhum evento encontrado para os filtros selecionados.</p>`;
+        return;
+      }
+
+      eventosFiltrados.forEach((evento) => {
+        const card = document.createElement("div");
+        card.classList.add("col-md-6", "col-lg-4");
+
+        card.innerHTML = `
+          <div class="card card-evento">
+            <div class="card-header">${evento.nome}</div>
+            <div class="card-body">
+              <p><strong>Tipo:</strong> ${evento.tipo.charAt(0).toUpperCase() + evento.tipo.slice(1)}</p>
+              <p><strong>Data:</strong> ${formatarData(evento.data)}</p>
+              <p><strong>Local:</strong> ${evento.local}</p>
+              <p>${evento.descricao}</p>
+            </div>
+          </div>
+        `;
+
+        lista.appendChild(card);
+      });
+    }
+
+    // Função para filtrar eventos conforme selecionado
+    function filtrarEventos() {
+      const tipo = document.getElementById("tipoEvento").value;
+      const periodo = document.getElementById("periodo").value;
+
+      let eventosFiltrados = eventos;
+
+      // Filtrar por tipo
+      if (tipo !== "todos") {
+        eventosFiltrados = eventosFiltrados.filter(evento => evento.tipo === tipo);
+      }
+
+      // Filtrar por período
+      if (periodo !== "todos") {
+        const dias = parseInt(periodo);
+        const hoje = new Date();
+        const dataLimite = new Date(hoje);
+        dataLimite.setDate(hoje.getDate() - dias);
+
+        eventosFiltrados = eventosFiltrados.filter(evento => {
+          const dataEvento = new Date(evento.data);
+          return dataEvento >= dataLimite && dataEvento <= hoje;
+        });
+      }
+
+      mostrarEventos(eventosFiltrados);
+    }
+
+    // Mostrar todos os eventos inicialmente
+    mostrarEventos(eventos);
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap JS + Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+    :root {
+      --verde: #28a745;
+      --cinza-escuro: #343a40;
+      --cinza-claro: #f8f9fa;
+      --cinza-medio: #dee2e6;
+    }
+    body {
+      background-color: var(--cinza-claro);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    header.navbar {
+      background-color: var(--cinza-escuro);
+    }
+    .navbar-brand, .navbar-nav .nav-link {
+      color: #fff !important;
+    }
+    .navbar-nav .nav-link.active, 
+    .navbar-nav .nav-link:hover {
+      color: var(--verde) !important;
+      font-weight: bold;
+    }
+    main.container {
+      margin-top: 30px;
+      margin-bottom: 50px;
+    }
+    h2 {
+      color: var(--cinza-escuro);
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+    .card-evento {
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+      background-color: white;
+    }
+    .card-evento:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .card-evento .card-header {
+      background-color: var(--verde);
+      color: white;
+      font-weight: 600;
+      border-radius: 10px 10px 0 0;
+      text-align: center;
+    }
+    .filtros {
+      margin-bottom: 25px;
+    }
+    .filtros label {
+      font-weight: 600;
+      color: var(--cinza-escuro);
+    }
+    .btn-filtrar {
+      background-color: var(--verde);
+      color: white;
+      border-radius: 25px;
+      border: none;
+      padding: 6px 20px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .btn-filtrar:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mais Vida - Sports</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header com Menu -->
+<header class="bg-dark text-white">
+    <nav class="navbar navbar-expand-lg navbar-dark container">
+      <a class="navbar-brand" href="#">
+        <img src="sports.jpg" width="40" height="32" class="d-inline-block align-top" alt="">
+        Mais Vida!
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
+        aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  
+          <li class="nav-item">
+            <a class="nav-link" href="inicial.php">Home</a>
+          </li>
+  
+          <!-- Dropdown Sobre -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-secondary" href="#" id="sobreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Sobre
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="sobreDropdown">
+              <li><a class="dropdown-item" href="sobre.html#nossa-empresa">Nossa Empresa / Equipe</a></li>
+              <li><a class="dropdown-item" href="sobre.html#contate-nos">Contate-nos</a></li>
+              <li><a class="dropdown-item" href="sobre.html#depoimentos">Depoimentos</a></li>
+            </ul>
+          </li>
+          
+          
+          <!-- Dropdown Atividades -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-secondary" href="#" id="atividadesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Atividades
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="atividadesDropdown">
+              <li><a class="dropdown-item" href="atividades.html#corrida">Corrida</a></li>
+              <li><a class="dropdown-item" href="atividades.html#ciclismo">Ciclismo</a></li>
+              <li><a class="dropdown-item" href="atividades.html#volei">Vôlei</a></li>
+              <li><a class="dropdown-item" href="atividades.html#caminhada">Caminhada/Trilha</a></li>
+            </ul>
+          </li>
+          
+  
+          <!-- Outros links -->
+          <li class="nav-item"><a class="nav-link" href="assistencias.html">Assistências</a></li>
+          <li class="nav-item"><a class="nav-link" href="planos.html">Planos</a></li>
+        
+
+  
+        <!-- Busca e Ações -->
+        <form class="d-flex me-3" role="search">
+          <input class="form-control form-control-dark text-bg-dark" type="search" placeholder="Buscar...">
+        </form>
+  
+        <button class="btn btn-outline-light me-2">Login</button>
+        <button class="btn btn-warning">Cadastrar-se</button>
+      </div>
+    </nav>
+  </header>
+<!-- Bootstrap JS (essencial para dropdown funcionar) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+
+
+<!--Corpo da Página-->
+  <main class="container my-5">
+
+    <!-- Nossa Empresa / Equipe -->
+    <section id="nossa-empresa" class="mb-5">
+      <h2 class="mb-4">Nossa Empresa / Equipe</h2>
+      <p>
+        Somos uma equipe dedicada, formada por profissionais apaixonados por saúde, esporte e bem-estar.
+        Nosso objetivo é oferecer uma plataforma inclusiva para conectar pessoas com atividades físicas,
+        oportunidades, e comunidades que promovem qualidade de vida.
+      </p>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card border-primary card-section">
+            <div class="card-body">
+              <h5 class="card-subtitle mb-2">Missão</h5>
+              <p class="card-text">
+                Fomentar a prática de atividades físicas e promover saúde para todos.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-success card-section">
+            <div class="card-body">
+              <h5 class="card-subtitle mb-2">Visão</h5>
+              <p class="card-text">
+                Ser referência em conectar pessoas com esportes e bem-estar no Brasil.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-warning card-section">
+            <div class="card-body">
+              <h5 class="card-subtitle mb-2">Valores</h5>
+              <p class="card-text">
+                Inclusão, saúde, inovação, colaboração e sustentabilidade.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contate-nos -->
+    <section id="contate-nos" class="mb-5">
+      <h2 class="mb-4">Contate-nos</h2>
+      <p>
+        Queremos ouvir você! Seja para dúvidas, sugestões ou parcerias, estamos disponíveis através dos canais abaixo:
+      </p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card border-info card-section">
+            <div class="card-body">
+              <h5 class="card-subtitle mb-2">E-mail</h5>
+              <p class="card-text">contato@sports.com.br</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-info card-section">
+            <div class="card-body">
+              <h5 class="card-subtitle mb-2">Telefone</h5>
+              <p class="card-text">(11) 99999-9999</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <form>
+            <div class="mb-3">
+              <label for="nome" class="form-label">Nome</label>
+              <input type="text" class="form-control" id="nome" placeholder="Seu nome" />
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">E-mail</label>
+              <input type="email" class="form-control" id="email" placeholder="Seu e-mail" />
+            </div>
+            <div class="mb-3">
+              <label for="mensagem" class="form-label">Mensagem</label>
+              <textarea class="form-control" id="mensagem" rows="4" placeholder="Sua mensagem"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="mb-5">
+      <h2 class="mb-4">Depoimentos</h2>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <blockquote class="blockquote mb-0">
+            <p>
+              "O Sports mudou a minha vida! Consegui participar de eventos que nunca imaginei e fiz ótimas amizades."
+            </p>
+            <footer class="blockquote-footer">João Vitor Zanata Ferreira</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <blockquote class="blockquote mb-0">
+            <p>
+              "A equipe de suporte é incrível, sempre pronta para ajudar e motivar. Recomendo muito!"
+            </p>
+            <footer class="blockquote-footer">Laura Samara Duarte</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <blockquote class="blockquote mb-0">
+            <p>
+              "As informações e dicas do site são muito úteis para manter minha rotina de exercícios."
+            </p>
+            <footer class="blockquote-footer">Eduardo Silva de Miranda</footer>
+          </blockquote>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
